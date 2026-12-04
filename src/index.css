@@ -1,0 +1,28 @@
+@import './styles/tokens.css';
+
+:root {
+  font-family: var(--font-family);
+  color: var(--color-body);
+  background: var(--color-canvas-middle);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { min-width: 320px; min-height: 100%; margin: 0; }
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--color-canvas-start) 0%, var(--color-canvas-middle) 52%, var(--color-canvas-end) 100%);
+  font-size: 13px;
+}
+
+button, a { font: inherit; }
+
+@media (max-width: 620px) {
+  body { background: var(--color-white); }
+}

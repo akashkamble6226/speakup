@@ -1,0 +1,58 @@
+:root {
+  /* Sampled from the student UI in Speak_Up_Design_v4.pdf, slides 2 and 4. */
+  --color-purple: #5b3df5;
+  --color-purple-dark: #3a2a80;
+  --color-purple-soft: #f1eefc;
+  --color-purple-pale: #eae6ff;
+  --color-coral: #ff5d8a;
+  --color-coral-dark: #e5373b;
+  --color-orange: #ff9e1c;
+  --color-teal: #12b5a5;
+  --color-ink: #1d1a39;
+  --color-body: #17142f;
+  --color-muted: #777390;
+  --color-muted-light: #aaa8be;
+  --color-white: #ffffff;
+  --color-page: #f8f8fc;
+  --color-window: #f1f0f7;
+  --color-canvas-start: #f3f0ff;
+  --color-canvas-middle: #fff2f3;
+  --color-canvas-end: #fff6e6;
+  --color-window-yellow: #febb2e;
+  --color-window-green: #28c840;
+  --color-lock-yellow: #febb2e;
+  --color-feedback-blue: #2f80ed;
+  --color-ready: #229f6b;
+  --color-access-bg: #fff1e1;
+  --color-access-text: #e28a10;
+  --color-due-bg: #fff3e4;
+  --color-ready-bg: #e3f5ee;
+  --color-enrolled-bg: #e5f4ee;
+  --color-progress-track: #eeedf6;
+  --color-white-soft: rgb(255 255 255 / 78%);
+  --color-white-overlay: rgb(255 255 255 / 18%);
+  --color-lesson-start: #5d3ff5;
+  --color-lesson-end: #8b6ffb;
+  --color-home-hero-start: #603ef2;
+  --color-home-hero-mid: #d754a4;
+  --color-home-hero-end: #ff8d39;
+  --color-course-english-start: #ff6286;
+  --color-course-english-end: #ff928a;
+  --color-course-speaking-start: #3489ee;
+  --color-course-speaking-end: #64bef2;
+  --color-course-work-start: #17b8a6;
+  --color-course-work-end: #57d3b8;
+  --color-session-start: #ff5d8a;
+  --color-session-end: #ff908a;
+  --color-border: #ecebf4;
+  --color-locked: #a7a4ba;
+  --color-lock-orb: rgb(255 255 255 / 18%);
+  --color-card-orb: rgb(255 255 255 / 16%);
+  --color-shadow: rgb(34 25 69 / 12%);
+  --color-shadow-dark: rgb(0 0 0 / 15%);
+
+  --font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+  --content-gutter: 24px;
+  --sidebar-width: 200px;
+  --header-height: 54px;
+}
