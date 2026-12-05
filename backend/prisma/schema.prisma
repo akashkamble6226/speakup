@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model batch_enrollments {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  student_id      String   @db.Uuid
+  batch_id        String   @db.Uuid
+  enrollment_date DateTime @default(dbgenerated("CURRENT_DATE")) @db.Date
+  status          String   @default("ACTIVE") @db.VarChar(20)
+  created_at      DateTime @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime @default(now()) @db.Timestamptz(6)
+  batches         batches  @relation(fields: [batch_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users           users    @relation(fields: [student_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([student_id, batch_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model batches {
+  id                String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  course_id         String              @db.Uuid
+  batch_name        String              @db.VarChar(150)
+  batch_code        String              @unique @db.VarChar(50)
+  start_date        DateTime?           @db.Date
+  end_date          DateTime?           @db.Date
+  status            String              @default("DRAFT") @db.VarChar(20)
+  created_at        DateTime            @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime            @default(now()) @db.Timestamptz(6)
+  batch_enrollments batch_enrollments[]
+  courses           courses             @relation(fields: [course_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model courses {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  title       String    @db.VarChar(150)
+  slug        String    @unique @db.VarChar(150)
+  description String?
+  status      String    @default("DRAFT") @db.VarChar(20)
+  created_at  DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime  @default(now()) @db.Timestamptz(6)
+  batches     batches[]
+  modules     modules[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model lesson_progress {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  student_id   String    @db.Uuid
+  lesson_id    String    @db.Uuid
+  status       String    @default("NOT_STARTED") @db.VarChar(20)
+  started_at   DateTime? @db.Timestamptz(6)
+  completed_at DateTime? @db.Timestamptz(6)
+  created_at   DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at   DateTime  @default(now()) @db.Timestamptz(6)
+  lessons      lessons   @relation(fields: [lesson_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users        users     @relation(fields: [student_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([student_id, lesson_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model lessons {
+  id              String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  module_id       String            @db.Uuid
+  title           String            @db.VarChar(150)
+  description     String?
+  sequence_number Int
+  video_url       String?
+  status          String            @default("DRAFT") @db.VarChar(20)
+  created_at      DateTime          @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime          @default(now()) @db.Timestamptz(6)
+  lesson_progress lesson_progress[]
+  modules         modules           @relation(fields: [module_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([module_id, sequence_number])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model modules {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  course_id       String    @db.Uuid
+  title           String    @db.VarChar(150)
+  description     String?
+  sequence_number Int
+  status          String    @default("DRAFT") @db.VarChar(20)
+  created_at      DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at      DateTime  @default(now()) @db.Timestamptz(6)
+  lessons         lessons[]
+  courses         courses   @relation(fields: [course_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([course_id, sequence_number])
+}
+
+model roles {
+  id         Int          @id @default(autoincrement())
+  role_name  String       @unique @db.VarChar(30)
+  user_roles user_roles[]
+}
+
+model user_roles {
+  user_id String @db.Uuid
+  role_id Int
+  roles   roles  @relation(fields: [role_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users   users  @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([user_id, role_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model users {
+  id                String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name              String              @db.VarChar(100)
+  email             String              @unique @db.VarChar(225)
+  phone             String?             @db.VarChar(20)
+  status            String              @default("ACTIVE") @db.VarChar(20)
+  created_at        DateTime            @default(now()) @db.Timestamp(6)
+  updated_at        DateTime            @default(now()) @db.Timestamp(6)
+  batch_enrollments batch_enrollments[]
+  lesson_progress   lesson_progress[]
+  user_roles        user_roles[]
+}

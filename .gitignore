@@ -28,3 +28,27 @@ designs/
 
 # Database backups
 *.sql
+
+# Backend dependencies
+backend/node_modules/
+
+# Backend build output
+backend/dist/
+
+# Prisma generated client
+backend/generated/
+
+# Backend environment variables
+backend/.env
+backend/.env.*
+
+# Local database backups
+*.sql
+*.dump
+
+# Development assistant configurations
+backend/.agents/
+backend/.claude/
+backend/.windsurf/
+backend/AGENTS.md
+backend/CLAUDE.md
