@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: speakup-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: speakup_dev_password
+      POSTGRES_DB: speak_up
+    ports:
+      - "5432:5432"
+    volumes:
+      - speakup_postgres_data:/var/lib/postgresql
+
+volumes:
+  speakup_postgres_data:

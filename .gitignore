@@ -25,3 +25,6 @@ dist-ssr
 
 # Ignore designs folder
 designs/
+
+# Database backups
+*.sql
