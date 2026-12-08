@@ -9,6 +9,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { homePage } from '../../data/home'
 import StudentLayout from '../../layouts/StudentLayout'
 import './HomePage.css'
+import { useAuth } from '../../context/AuthContext'
 
 const courseIcons = {
   english: <CommentOutlined />,
@@ -35,13 +36,18 @@ function CourseCard({ course }: { course: (typeof homePage.courses)[number] }) {
 
 export default function HomePage() {
   const navigate = useNavigate()
+  const { profile, profileLoading, loading } = useAuth();
 
   return (
     <StudentLayout activePage="Home">
       <main className="home-content">
         <section className="welcome-banner" aria-labelledby="welcome-title">
           <p>{homePage.greeting}</p>
-          <h1 id="welcome-title">{homePage.welcome}</h1>
+          <h1 id="welcome-title">
+            {profileLoading || loading
+              ? 'Loading...'
+              : profile?.name || 'Student'}
+          </h1>
           <p>{homePage.encouragement}</p>
         </section>
 

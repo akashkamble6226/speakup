@@ -5,31 +5,21 @@ import {
   CreditCardOutlined,
   HomeOutlined,
   LineChartOutlined,
+  LoginOutlined,
   MessageOutlined,
   QuestionCircleOutlined,
   StarOutlined,
   UserOutlined,
   VideoCameraOutlined,
 } from '@ant-design/icons'
-import { Avatar } from 'antd'
+import { Avatar, message } from 'antd'
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { myBatch } from '../data/myBatch'
 import './StudentLayout.css'
+import { useAuth } from '../context/AuthContext'
 
-const navigation = [
-  { label: 'Home', icon: <HomeOutlined />, href: '/home' },
-  { label: 'My Batch', icon: <AppstoreOutlined />, href: '/my-batch' },
-  // { label: 'Timetable', icon: <CalendarOutlined /> },
-  // { label: 'Group', icon: <MessageOutlined /> },
-  // { label: 'Activities', icon: <StarOutlined /> },
-  // { label: 'Classrooms', icon: <VideoCameraOutlined /> },
-  // { label: 'Doubt Corner', icon: <QuestionCircleOutlined /> },
-  // { label: 'My Progress', icon: <LineChartOutlined /> },
-  // { label: 'Notifications', icon: <BellOutlined /> },
-  // { label: 'Payments', icon: <CreditCardOutlined /> },
-  // { label: 'Profile', icon: <UserOutlined /> },
-]
+
 
 function Brand() {
   return (
@@ -45,7 +35,13 @@ function Brand() {
   )
 }
 
-type StudentPage = 'Home' | 'My Batch'
+type StudentPage = 'Home' | 'My Batch' | 'Profile';
+interface NavigationItem {
+  label: string,
+  icon: ReactNode,
+  href?: string,
+
+}
 
 export default function StudentLayout({
   children,
@@ -54,28 +50,79 @@ export default function StudentLayout({
   children: ReactNode
   activePage?: StudentPage
 }) {
+  const { user, profile, loading, isAuthenticated, logout } = useAuth();
+
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+
+      message.success('Logged out successfully!');
+      navigate('/login', { replace: true });
+
+    } catch (error) {
+      message.error('Unable to logout. Please try again.');
+    }
+  };
+
+  //href is mandatory here apart from the logout tab, if that is not the case change
+  // the code as per need else will cause issues
+
+  const navigation: NavigationItem[] = [
+    { label: 'Home', icon: <HomeOutlined />, href: '/home' },
+    { label: 'My Batch', icon: <AppstoreOutlined />, href: '/my-batch' },
+  ];
+
+  if (!loading) {
+    if (isAuthenticated) {
+      navigation.push({
+        label: 'Profile',
+        icon: <UserOutlined />,
+        href: '/profile'
+      });
+      navigation.push({
+        label: 'Logout',
+        icon: <LoginOutlined />,
+      });
+
+    } else {
+      navigation.push({
+        label: 'Login',
+        icon: <LoginOutlined />,
+        href: '/login',
+      });
+    }
+  }
   return (
     <div className="application-frame">
       <div className="application-layout">
         <aside className="sidebar">
           <Brand />
           <nav className="side-nav" aria-label="Student navigation">
-            {navigation.map((item) => item.href ? (
-              <Link
-                key={item.label}
-                className={`nav-item ${item.label === activePage ? 'is-active' : ''}`}
-                to={item.href}
-                aria-current={item.label === activePage ? 'page' : undefined}
-              >
-                <span className="nav-icon" aria-hidden="true">{item.icon}</span>
-                <span>{item.label}</span>
-              </Link>
-            ) : (
-              <span key={item.label} className="nav-item nav-item-static" aria-disabled="true">
-                <span className="nav-icon" aria-hidden="true">{item.icon}</span>
-                <span>{item.label}</span>
-              </span>
-            ))}
+            {navigation.map((item) =>
+              item.label === 'Logout' ? (
+                <button
+                  key={item.label}
+                  className="nav-item"
+                  onClick={handleLogout}
+                  type="button"
+                >
+                  <span className="nav-icon">{item.icon}</span>
+                  <span>{item.label}</span>
+                </button>
+              ) : (
+                <Link
+                  key={item.label}
+                  className={`nav-item ${item.label === activePage ? 'is-active' : ''
+                    }`}
+                  to={item.href!}
+                >
+                  <span className="nav-icon">{item.icon}</span>
+                  <span>{item.label}</span>
+                </Link>
+              )
+            )}
           </nav>
         </aside>
 
@@ -83,8 +130,15 @@ export default function StudentLayout({
           <header className="top-bar">
             <Link className="top-bar-title" to={activePage === 'Home' ? '/home' : '/my-batch'}>{activePage}</Link>
             <div className="student-summary">
-              <Avatar className="student-avatar">S</Avatar>
-              <span>{myBatch.studentName}</span>
+              <Avatar className="student-avatar">
+                {(profile?.name || user?.user_metadata?.name || 'S')
+                  .charAt(0)
+                  .toUpperCase()}
+              </Avatar>
+
+              <span>
+                {profile?.name || user?.user_metadata?.name || 'Student'}
+              </span>
             </div>
           </header>
           {children}

@@ -123,6 +123,7 @@ model users {
   status            String              @default("ACTIVE") @db.VarChar(20)
   created_at        DateTime            @default(now()) @db.Timestamp(6)
   updated_at        DateTime            @default(now()) @db.Timestamp(6)
+  auth_user_id      String?             @unique @db.Uuid
   batch_enrollments batch_enrollments[]
   lesson_progress   lesson_progress[]
   user_roles        user_roles[]

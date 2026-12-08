@@ -52,3 +52,6 @@ backend/.claude/
 backend/.windsurf/
 backend/AGENTS.md
 backend/CLAUDE.md
+
+#env
+.env

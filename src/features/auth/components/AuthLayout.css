@@ -1,0 +1,380 @@
+:root {
+  --speak-purple: #39239b;
+  --speak-purple-light: #6338c5;
+  --speak-background: #f7f6fc;
+  --speak-text: #29263b;
+  --speak-muted: #858195;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: linear-gradient(
+    105deg,
+    var(--color-home-hero-start) 0%,
+    var(--color-home-hero-mid) 58%,
+    var(--color-home-hero-end) 100%
+  );
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 1120px;
+  min-height: 580px;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+/* Left panel */
+
+.auth-brand-panel {
+  background: var(--speak-purple);
+  color: #fff;
+  padding: 28px 32px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  font-size: 19px;
+}
+
+.brand-heading {
+  margin-top: 42px;
+}
+
+.brand-heading h1 {
+  color: #fff;
+  font-size: clamp(25px, 3vw, 32px);
+  margin: 0 0 12px;
+}
+
+.brand-heading .ant-typography {
+  color: #e7e1ff;
+  line-height: 1.6;
+}
+
+.brand-message {
+  margin-top: auto;
+  margin-bottom: 100px;
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.message-icon {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.brand-message h3 {
+  color: #fff;
+  margin: 0 0 8px;
+}
+
+.brand-message .ant-typography {
+  color: #e7e1ff;
+  line-height: 1.5;
+}
+
+.brand-footer {
+  color: #d8cffc;
+  font-size: 11px;
+}
+
+/* Right panel */
+
+.auth-form-panel {
+  background: var(--speak-background);
+  display: flex;
+  justify-content: center;
+  padding: 22px 28px;
+}
+
+.auth-form-content {
+  width: 100%;
+  max-width: 540px;
+}
+
+.auth-heading h2 {
+  color: var(--speak-text);
+  margin: 0 0 2px;
+}
+
+.auth-heading .ant-typography-secondary {
+  color: var(--speak-muted);
+}
+
+/* Tabs */
+
+.auth-tabs {
+  display: flex;
+  padding: 5px;
+  margin: 16px 0;
+  background: #eae7f3;
+  border-radius: 14px;
+  gap: 4px;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--speak-muted);
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+.auth-tab.active {
+  background: #fff;
+  color: var(--speak-purple);
+  font-weight: 600;
+}
+
+/* Form */
+
+.auth-register-form .ant-form-item {
+  margin-bottom: 13px;
+}
+
+.auth-register-form .ant-form-item-label {
+  padding-bottom: 5px;
+}
+
+.auth-register-form .ant-form-item-label label {
+  color: #454052;
+  font-weight: 500;
+}
+
+.auth-register-form .ant-input,
+.auth-register-form .ant-input-affix-wrapper {
+  border-radius: 11px;
+}
+
+.auth-register-form .ant-input-affix-wrapper {
+  min-height: 43px;
+}
+
+.auth-register-form .ant-input {
+  font-size: 14px;
+}
+
+.auth-submit-item {
+  margin-top: 2px;
+  margin-bottom: 12px !important;
+}
+
+.auth-submit-button {
+  height: 48px;
+  border-radius: 12px;
+  background: var(--speak-purple-light);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.auth-submit-button:hover {
+  background: #754bd4 !important;
+}
+
+.auth-bottom-text {
+  text-align: center;
+  color: var(--speak-muted);
+  font-size: 13px;
+}
+
+.auth-bottom-text a {
+  color: var(--speak-purple);
+  font-weight: 600;
+}
+
+.login-form {
+  margin-top: 26px;
+}
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: -4px;
+  margin-bottom: 26px;
+  font-size: 13px;
+}
+
+.login-options a {
+  color: #6338c5;
+  font-weight: 500;
+}
+
+.login-options .ant-checkbox-wrapper {
+  color: #454052;
+}
+
+.login-form .auth-submit-item {
+  margin-top: 12px;
+}
+
+@media (max-width: 480px) {
+  .login-options {
+    font-size: 12px;
+  }
+}
+/* Forgot Password */
+.forgot-password-form {
+  margin-top: 30px;
+}
+
+.forgot-password-form .ant-form-item {
+  margin-bottom: 24px;
+}
+
+.forgot-password-form .ant-form-item-label > label {
+  font-weight: 500;
+  color: #344054;
+}
+
+.forgot-password-form .ant-input-affix-wrapper {
+  min-height: 48px;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.forgot-password-form .ant-input-affix-wrapper:hover,
+.forgot-password-form .ant-input-affix-wrapper-focused {
+  border-color: #7655d8;
+  box-shadow: 0 0 0 2px rgba(118, 85, 216, 0.1);
+}
+
+.forgot-password-form .ant-input-prefix {
+  color: #98a2b3;
+  margin-right: 10px;
+}
+
+.forgot-password-form .auth-submit-button {
+  height: 48px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+.forgot-password-form .ant-form-item-explain-error {
+  font-size: 12px;
+}
+
+/* Reset Password */
+.reset-password-form {
+  margin-top: 30px;
+}
+
+.reset-password-form .ant-form-item {
+  margin-bottom: 24px;
+}
+
+.reset-password-form .ant-input-affix-wrapper {
+  min-height: 48px;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.reset-password-form .ant-input-affix-wrapper:hover,
+.reset-password-form .ant-input-affix-wrapper-focused {
+  border-color: #7655d8;
+  box-shadow: 0 0 0 2px rgba(118, 85, 216, 0.1);
+}
+
+.reset-password-form .ant-input-prefix {
+  color: #98a2b3;
+  margin-right: 10px;
+}
+
+.reset-password-form .auth-submit-button {
+  height: 48px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+.reset-password-status {
+  text-align: center;
+  padding: 35px 0;
+}
+
+.reset-password-status p {
+  margin-top: 16px;
+  color: #667085;
+}
+/* Responsive */
+
+@media (max-width: 768px) {
+  .auth-page {
+    padding: 0;
+    background: var(--speak-background);
+  }
+
+  .auth-container {
+    min-height: 100vh;
+    grid-template-columns: 1fr;
+    border-radius: 0;
+  }
+
+  .auth-brand-panel {
+    min-height: 210px;
+    padding: 20px 24px;
+  }
+
+  .brand-heading {
+    margin-top: 24px;
+  }
+
+  .brand-heading h1 {
+    font-size: 25px;
+  }
+
+  .brand-message {
+    display: none;
+  }
+
+  .brand-footer {
+    margin-top: 20px;
+  }
+
+  .auth-form-panel {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-form-panel {
+    padding: 20px 16px;
+  }
+
+  .auth-brand-panel {
+    min-height: 190px;
+  }
+}
