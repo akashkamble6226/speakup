@@ -2,7 +2,7 @@ import { LockFilled, PlayCircleFilled, VideoCameraOutlined } from '@ant-design/i
 import { Card, Tag } from 'antd'
 import { Link } from 'react-router-dom'
 import { myBatch } from '../../data/myBatch'
-import StudentLayout from '../../layouts/StudentLayout'
+import StudentLayout from '../../layouts/student/StudentLayout'
 import './MyBatchPage.css'
 
 function LessonCard({ lesson }: { lesson: (typeof myBatch.lessons)[number] }) {

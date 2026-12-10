@@ -7,7 +7,7 @@ import {
 import { Button, Card, Progress, Tag } from 'antd'
 import { Link, useNavigate } from 'react-router-dom'
 import { homePage } from '../../data/home'
-import StudentLayout from '../../layouts/StudentLayout'
+import StudentLayout from '../../layouts/student/StudentLayout'
 import './HomePage.css'
 import { useAuth } from '../../context/AuthContext'
 

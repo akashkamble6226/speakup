@@ -15,9 +15,9 @@ import {
 import { Avatar, message } from 'antd'
 import type { ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { myBatch } from '../data/myBatch'
+import { myBatch } from '../../data/myBatch'
 import './StudentLayout.css'
-import { useAuth } from '../context/AuthContext'
+import { useAuth } from '../../context/AuthContext'
 
 
 

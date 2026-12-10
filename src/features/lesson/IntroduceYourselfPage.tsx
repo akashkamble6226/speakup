@@ -3,7 +3,7 @@ import type { ChangeEvent } from 'react'
 import { StarFilled, StarOutlined, UploadOutlined } from '@ant-design/icons'
 import { Avatar, Button, Card, Tag } from 'antd'
 import { Link } from 'react-router-dom'
-import StudentLayout from '../../layouts/StudentLayout'
+import StudentLayout from '../../layouts/student/StudentLayout'
 import { introduceYourself } from '../../data/introduceYourself'
 import './IntroduceYourselfPage.css'
 

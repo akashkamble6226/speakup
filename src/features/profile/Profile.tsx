@@ -2,7 +2,7 @@
 import { Avatar, Card, Col, Empty, Row, Skeleton, Tag, Typography } from 'antd';
 import { useAuth } from '../../context/AuthContext';
 import './Profile.css';
-import StudentLayout from '../../layouts/StudentLayout';
+import StudentLayout from '../../layouts/student/StudentLayout';
 
 const { Title, Text } = Typography;
 

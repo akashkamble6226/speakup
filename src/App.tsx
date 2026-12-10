@@ -8,12 +8,15 @@ import { useAuth } from './context/AuthContext'
 import ForgotPassword from './features/auth/pages/ForgotPassword'
 import ResetPassword from './features/auth/pages/ResetPassword'
 import Profile from './features/profile/Profile'
+import AdminDashboard from './layouts/admin/AdminDashboard'
+import AdminVideos from './layouts/admin/AdminVideos'
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Navigate to="/home" replace />} />
+
         <Route path="/register" element={<RegisterUser />} />
         <Route path="/login" element={<LoginUser />} />
         <Route path="/home" element={<HomePage />} />
@@ -21,6 +24,10 @@ function App() {
 
         <Route path="/my-batch" element={<MyBatchPage />} />
         <Route path="/my-batch/introduce-yourself" element={<IntroduceYourselfPage />} />
+
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/videos" element={<AdminVideos />} />
+
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="*" element={<Navigate to="/home" replace />} />
