@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import { StarFilled, StarOutlined, UploadOutlined } from '@ant-design/icons'
-import { Avatar, Button, Card, Tag } from 'antd'
+import { Alert, Avatar, Button, Card, Spin, Tag } from 'antd'
 import { Link } from 'react-router-dom'
 import StudentLayout from '../../layouts/student/StudentLayout'
 import { introduceYourself } from '../../data/introduceYourself'
 import './IntroduceYourselfPage.css'
+import { getStudentLessonVideoUrl } from '../../services/lessonServices'
 
 function VideoUploadPanel() {
   const inputRef = useRef<HTMLInputElement>(null)
@@ -98,17 +99,67 @@ function VideoUploadPanel() {
   )
 }
 
+
+const LESSON_ID = 'eb369e57-502c-458b-887b-fdb45ae9119d'
+
 function RecordedLessonPanel() {
+  const [videoUrl, setVideoUrl] = useState('')
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    const fetchVideo = async () => {
+      try {
+        setLoading(true)
+        setError('')
+
+        const url = await getStudentLessonVideoUrl(LESSON_ID)
+        setVideoUrl(url)
+      } catch (error) {
+        setError(
+          error instanceof Error
+            ? error.message
+            : 'Unable to load lesson video',
+        )
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchVideo()
+  }, [])
+
   return (
-    <section className="recorded-lesson-section" aria-label="Recorded lesson video">
+    <section
+      className="recorded-lesson-section"
+      aria-label="Recorded lesson video"
+    >
       <div className="recorded-video-frame">
-        <span className="recorded-video-owner">{introduceYourself.recordedVideo.uploadedBy}</span>
-        <span className="recorded-video-play" aria-hidden="true" />
-        <p>{introduceYourself.recordedVideo.title}</p>
+        {loading ? (
+          <Spin size="large" />
+        ) : error ? (
+          <Alert
+            type="error"
+            showIcon
+            message="Video unavailable"
+            description={error}
+          />
+        ) : (
+          <video
+            className="recorded-video-player"
+            src={videoUrl}
+            controls
+            playsInline
+            preload="metadata"
+          >
+            Your browser does not support video playback.
+          </video>
+        )}
       </div>
     </section>
   )
 }
+
 
 function CommentsPanel() {
   return (

@@ -4,13 +4,14 @@ import {
   VideoCameraOutlined,
 } from '@ant-design/icons'
 import { useEffect, useState } from 'react'
-import { message } from 'antd'
+import { Alert, message, Progress } from 'antd'
 import {
   getCourses,
   getModulesByCourse,
   getLessonsByModule,
   createLessonUploadUrl,
   uploadLessonVideo,
+  saveLessonVideoMetadata,
 } from '../../services/adminServices'
 import type {
   Course,
@@ -46,7 +47,16 @@ export default function AdminVideos() {
   const [modulesLoading, setModulesLoading] = useState(false)
   const [lessonsLoading, setLessonsLoading] = useState(false)
 
+  const [uploadProgress, setUploadProgress] = useState(0)
+
   const [uploading, setUploading] = useState(false)
+
+  const [uploadStage, setUploadStage] = useState<
+    'uploading' | 'saving' | null
+  >(null)
+
+  const [uploadNotificationVisible, setUploadNotificationVisible] =
+    useState(false)
 
   useEffect(() => {
     const fetchCourses = async () => {
@@ -64,6 +74,7 @@ export default function AdminVideos() {
 
     fetchCourses()
   }, [])
+
 
   const handleCourseChange = async (courseId: string) => {
     form.setFieldsValue({
@@ -110,9 +121,14 @@ export default function AdminVideos() {
     maxCount: 1,
   }
 
+
   const handleSubmit = async (values: any) => {
+
     try {
       setUploading(true)
+      setUploadProgress(0)
+      setUploadStage('uploading')
+      setUploadNotificationVisible(false)
 
       const selectedFile = values.video?.[0]?.originFileObj
 
@@ -137,29 +153,61 @@ export default function AdminVideos() {
         fileExtension,
       )
 
-      // Step 2: Upload video directly to Supabase Storage
+      // Step 2: Upload video to Supabase Storage
       await uploadLessonVideo(
         uploadDetails.path,
         uploadDetails.token,
         selectedFile,
+        setUploadProgress,
       )
 
-      message.success('Video uploaded successfully!')
+      setUploadStage('saving')
+
+      // Step 3: Save video metadata in PostgreSQL
+      await saveLessonVideoMetadata(
+        values.lesson,
+        values.title,
+        values.description || '',
+        uploadDetails.path,
+      )
+
+      setUploadNotificationVisible(true)
+      setUploadStage(null)
+
+      message.success('Video uploaded and lesson updated successfully!')
 
       form.resetFields()
+
     } catch (error) {
+      setUploadStage(null)
       message.error(
         error instanceof Error
           ? error.message
-          : 'Video upload failed',
+          : 'Unable to upload video',
       )
     } finally {
       setUploading(false)
     }
   }
 
+
   return (
-    <AdminLayout activePage="Videos">
+    <AdminLayout
+      activePage="Videos"
+      notification={
+        uploadNotificationVisible ? (
+          <Alert
+            type="success"
+            showIcon
+            closable
+            message="Video uploaded successfully"
+            description="The video and lesson details have been saved."
+            onClose={() => setUploadNotificationVisible(false)}
+            style={{ margin: '16px 24px 0' }}
+          />
+        ) : null
+      }
+    >
       <div style={{ maxWidth: 900, margin: '0 auto' }}>
         <div style={{ marginBottom: 24 }}>
           <Title level={3}>Video Management</Title>
@@ -269,6 +317,23 @@ export default function AdminVideos() {
                 </p>
               </Dragger>
             </Form.Item>
+
+            {uploading && (
+              <Form.Item label="Upload progress">
+                <div>
+                  <Progress
+                    percent={uploadProgress}
+                    status="active"
+                  />
+
+                  <Typography.Text type="secondary">
+                    {uploadStage === 'uploading'
+                      ? 'Uploading video...'
+                      : 'Saving lesson details...'}
+                  </Typography.Text>
+                </div>
+              </Form.Item>
+            )}
 
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
               <Button onClick={() => form.resetFields()}>

@@ -32,9 +32,11 @@ function Brand() {
 export default function AdminLayout({
   children,
   activePage = 'Overview',
+  notification,
 }: {
   children: ReactNode
   activePage?: AdminPage
+  notification?: ReactNode
 }) {
   const { user, profile, logout } = useAuth()
   const navigate = useNavigate()
@@ -67,9 +69,8 @@ export default function AdminLayout({
             {navigation.map((item) => (
               <Link
                 key={item.label}
-                className={`admin-nav-item ${
-                  item.label === activePage ? 'is-active' : ''
-                }`}
+                className={`admin-nav-item ${item.label === activePage ? 'is-active' : ''
+                  }`}
                 to={item.href}
               >
                 <span>{item.icon}</span>
@@ -104,6 +105,8 @@ export default function AdminLayout({
               </span>
             </div>
           </header>
+
+          {notification}
 
           <main className="admin-content">
             {children}

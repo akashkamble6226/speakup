@@ -43,6 +43,15 @@
   background: var(--color-white-overlay);
 }
 
+.recorded-video-player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+  border-radius: inherit;
+}
+
 .recorded-video-play::after {
   width: 0;
   height: 0;

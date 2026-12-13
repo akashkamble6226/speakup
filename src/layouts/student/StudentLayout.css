@@ -139,6 +139,28 @@ button.nav-item {
   cursor: pointer;
 }
 
+.student-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.student-name {
+  font-weight: 600;
+}
+
+.student-roles {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.student-roles .ant-tag {
+  margin-inline-end: 0;
+  font-size: 10px;
+  line-height: 18px;
+}
+
 @media (max-width: 920px) {
   .application-frame {
     width: min(100% - 32px, 800px);

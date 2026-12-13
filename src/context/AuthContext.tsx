@@ -20,6 +20,7 @@ interface UserProfile {
     status: string;
     created_at: string;
     updated_at: string;
+    roles: string[];
 }
 
 interface AuthContextType {

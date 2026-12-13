@@ -1,4 +1,3 @@
-
 import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { randomUUID } from 'crypto';
@@ -21,10 +20,7 @@ export class SupabaseStorageService {
     this.supabase = createClient(supabaseUrl, serviceRoleKey);
   }
 
-  async createLessonUploadUrl(
-    lessonId: string,
-    fileExtension: string,
-  ) {
+  async createLessonUploadUrl(lessonId: string, fileExtension: string) {
     const filePath = `lessons/${lessonId}/${randomUUID()}.${fileExtension}`;
 
     const { data, error } = await this.supabase.storage
@@ -38,6 +34,20 @@ export class SupabaseStorageService {
     return {
       path: data.path,
       token: data.token,
+    };
+  }
+
+  async createLessonViewUrl(filePath: string) {
+    const { data, error } = await this.supabase.storage
+      .from(this.bucketName)
+      .createSignedUrl(filePath, 3600);
+
+    if (error) {
+      throw new InternalServerErrorException(error.message);
+    }
+
+    return {
+      signedUrl: data.signedUrl,
     };
   }
 }

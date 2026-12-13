@@ -12,7 +12,7 @@ import {
   UserOutlined,
   VideoCameraOutlined,
 } from '@ant-design/icons'
-import { Avatar, message } from 'antd'
+import { Avatar, message, Tag } from 'antd'
 import type { ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { myBatch } from '../../data/myBatch'
@@ -136,9 +136,22 @@ export default function StudentLayout({
                   .toUpperCase()}
               </Avatar>
 
-              <span>
-                {profile?.name || user?.user_metadata?.name || 'Student'}
-              </span>
+              <div className="student-details">
+                <span className="student-name">
+                  {profile?.name || user?.user_metadata?.name || 'Student'}
+                </span>
+
+                <div className="student-roles">
+                  {profile?.roles?.map((role) => (
+                    <Tag
+                      key={role}
+                      color={role === 'ADMIN' ? 'purple' : 'green'}
+                    >
+                      {role}
+                    </Tag>
+                  ))}
+                </div>
+              </div>
             </div>
           </header>
           {children}
