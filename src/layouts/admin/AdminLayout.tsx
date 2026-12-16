@@ -12,7 +12,13 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import './AdminLayout.css'
 
-type AdminPage = 'Overview' | 'Courses' | 'Lessons' | 'Videos' | 'Students'
+type AdminPage =
+  | 'Overview'
+  | 'Courses'
+  | 'Lessons'
+  | 'Videos'
+  | 'Student View'
+  | 'Access'
 
 interface NavigationItem {
   label: AdminPage
@@ -43,10 +49,11 @@ export default function AdminLayout({
 
   const navigation: NavigationItem[] = [
     { label: 'Overview', icon: <AppstoreOutlined />, href: '/admin' },
-    { label: 'Courses', icon: <BookOutlined />, href: '/admin/courses' },
-    { label: 'Lessons', icon: <BookOutlined />, href: '/admin/lessons' },
+    // { label: 'Courses', icon: <BookOutlined />, href: '/admin/courses' },
+    // { label: 'Lessons', icon: <BookOutlined />, href: '/admin/lessons' },
     { label: 'Videos', icon: <VideoCameraOutlined />, href: '/admin/videos' },
-    { label: 'Students', icon: <UserOutlined />, href: '/admin/students' },
+    { label: 'Student View', icon: <UserOutlined />, href: '/admin/students' },
+    { label: 'Access', icon: <UserOutlined />, href: '/admin/access' },
   ]
 
   const handleLogout = async () => {
@@ -100,9 +107,15 @@ export default function AdminLayout({
                   .toUpperCase()}
               </Avatar>
 
-              <span>
-                {profile?.name || user?.user_metadata?.name || 'Admin'}
-              </span>
+              <div className="admin-user-details">
+                <span className="admin-user-name">
+                  {profile?.name || user?.user_metadata?.name || 'Admin'}
+                </span>
+
+                <span className="admin-user-email">
+                  {profile?.email || user?.email}
+                </span>
+              </div>
             </div>
           </header>
 

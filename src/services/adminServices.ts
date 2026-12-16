@@ -29,6 +29,16 @@ export interface Lesson {
   status: string;
 }
 
+export interface AdminUser {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  status: string;
+  created_at: string;
+  roles: string[];
+}
+
 export const getCourses = async (): Promise<Course[]> => {
   const response = await fetch(`${API_URL}/courses`);
 
@@ -234,3 +244,63 @@ export const getLessonVideoUrl = async (lessonId: string): Promise<string> => {
 
   return result.signedUrl;
 };
+
+export const getAdminUsers = async (): Promise<AdminUser[]> => {
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+
+  if (!session?.access_token) {
+    throw new Error('Please log in first');
+  }
+
+  const response = await fetch(`${API_URL}/admin/users`, {
+    method: 'GET',
+    headers: {
+      Authorization: `Bearer ${session.access_token}`,
+    },
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || 'Failed to fetch users');
+  }
+
+  return result;
+};
+
+
+export const updateAdminUserRole = async (
+  userId: string,
+  role: 'ADMIN' | 'STUDENT',
+) => {
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+
+  if (!session?.access_token) {
+    throw new Error('Please log in first');
+  }
+
+  const response = await fetch(
+    `${API_URL}/admin/users/${userId}/role`,
+    {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${session.access_token}`,
+      },
+      body: JSON.stringify({ role }),
+    },
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || 'Failed to update user role');
+  }
+
+  return result;
+};
+

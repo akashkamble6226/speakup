@@ -10,6 +10,7 @@ import ResetPassword from './features/auth/pages/ResetPassword'
 import Profile from './features/profile/Profile'
 import AdminDashboard from './layouts/admin/AdminDashboard'
 import AdminVideos from './layouts/admin/AdminVideos'
+import AdminAccess from './layouts/admin/AdminAccess'
 
 function App() {
   return (
@@ -27,6 +28,7 @@ function App() {
 
         <Route path="/admin" element={<AdminDashboard />} />
         <Route path="/admin/videos" element={<AdminVideos />} />
+        <Route path="/admin/access" element={<AdminAccess />} />
 
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />

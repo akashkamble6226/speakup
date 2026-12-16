@@ -52,6 +52,8 @@ export default function StudentLayout({
 }) {
   const { user, profile, loading, isAuthenticated, logout } = useAuth();
 
+  console.log("User", profile);
+
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -74,25 +76,32 @@ export default function StudentLayout({
     { label: 'My Batch', icon: <AppstoreOutlined />, href: '/my-batch' },
   ];
 
-  if (!loading) {
-    if (isAuthenticated) {
+  if (!loading && isAuthenticated) {
+    // Show Admin tab only to ADMIN users
+    if (profile?.roles?.includes('ADMIN')) {
       navigation.push({
-        label: 'Profile',
-        icon: <UserOutlined />,
-        href: '/profile'
-      });
-      navigation.push({
-        label: 'Logout',
-        icon: <LoginOutlined />,
-      });
-
-    } else {
-      navigation.push({
-        label: 'Login',
-        icon: <LoginOutlined />,
-        href: '/login',
+        label: 'Admin',
+        icon: <AppstoreOutlined />,
+        href: '/admin',
       });
     }
+
+    navigation.push({
+      label: 'Profile',
+      icon: <UserOutlined />,
+      href: '/profile',
+    });
+
+    navigation.push({
+      label: 'Logout',
+      icon: <LoginOutlined />,
+    });
+  } else if (!loading) {
+    navigation.push({
+      label: 'Login',
+      icon: <LoginOutlined />,
+      href: '/login',
+    });
   }
   return (
     <div className="application-frame">

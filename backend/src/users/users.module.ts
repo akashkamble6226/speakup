@@ -3,10 +3,11 @@ import { UsersService } from './users.service.js';
 import { UsersController } from './users.controller.js';
 import { PrismaModule } from '../prisma/prisma.module.js';
 import { AuthModule } from '../auth/auth.module.js';
+import { AdminUsersController } from './admin-users.controller.js';
 
 @Module({
   imports: [PrismaModule, AuthModule],
   providers: [UsersService],
-  controllers: [UsersController],
+  controllers: [UsersController, AdminUsersController],
 })
 export class UsersModule {}
